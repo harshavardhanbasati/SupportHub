@@ -15,6 +15,9 @@ import { TicketDetailPage } from './pages/TicketDetailPage';
 import { KnowledgeBasePage } from './pages/KnowledgeBasePage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { FaqPage } from './pages/FaqPage';
+import { AdminUsersPage } from './pages/AdminUsersPage';
+import { AdminArticlesPage } from './pages/AdminArticlesPage';
+import { AdminFaqsPage } from './pages/AdminFaqsPage';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -28,6 +31,31 @@ createRoot(document.getElementById('root')!).render(
             <Route path="kb" element={<KnowledgeBasePage />} />
             <Route path="kb/:slug" element={<ArticleDetailPage />} />
             <Route path="faqs" element={<FaqPage />} />
+
+            <Route
+              path="admin/users"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <AdminUsersPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="admin/articles"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <AdminArticlesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="admin/faqs"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <AdminFaqsPage />
+                </ProtectedRoute>
+              }
+            />
 
             <Route
               path="dashboard"

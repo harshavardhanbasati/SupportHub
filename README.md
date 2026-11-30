@@ -239,6 +239,8 @@ Deploy `Frontend/dist` to a static host and set `VITE_API_URL` to the deployed b
 
 `Frontend/vercel.json` provides an SPA rewrite rule for Vercel.
 
+For Vercel project settings, environment variables, and deployment checks, see [Frontend/VERCEL_DEPLOYMENT.md](./Frontend/VERCEL_DEPLOYMENT.md).
+
 ## Development Notes
 
 - Public customer registration always creates a customer account.
