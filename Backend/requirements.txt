@@ -1,9 +1,8 @@
 
 fastapi
-uvicorn
+uvicorn[standard]
 sqlalchemy
-# SQLAlchemy's postgresql:// URLs use psycopg2 by default.
-psycopg2-binary
+psycopg[binary]
 alembic
 pydantic
 pydantic-settings
